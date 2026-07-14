@@ -1,26 +1,21 @@
 
 import React, { useEffect, useState } from "react";
-import Tableformate from "./Tableformate";
+
+import { useNavigate } from "react-router-dom";
 
 const Form = () => {
+  const naviagte = useNavigate()
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [gender, setGender] = useState("");
   const [password, setPassword] = useState("");
-  const [formdata, setFormData] = useState([])
+
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    console.log("First Name:", firstName);
-    console.log("Last Name:", lastName);
-    console.log("Email:", email);
-    console.log("Phone:", phone);
-    console.log("Gender:", gender);
-    console.log("Password:", password);
-    console.log("formdata", formdata);
 
     fetch("http://localhost:8000/create-form", {
       method: "POST",
@@ -40,6 +35,7 @@ const Form = () => {
       .then((data) => {
         if (data.success) {
           alert(data.message);
+          naviagte('/users')
         } else {
           alert(data.message);
         }
@@ -50,24 +46,6 @@ const Form = () => {
       });
   }
 
-  useEffect(() => {
-    fetch(`http://localhost:8000/fetch-formdata`, {
-      method: 'GET'
-    })
-      .then(res => res.json())
-      .then(data => {
-        if (data.success) {
-          alert(data.message)
-          setFormData(data.form)
-        }
-        else {
-          alert(data.message)
-        }
-      })
-      .catch(err => {
-        console.log("Error in fetch formdata")
-      })
-  }, [])
 
 
 
@@ -158,9 +136,6 @@ const Form = () => {
             Register
           </button>
         </form>
-      </div>
-      <div className=" border-none mt-20 ml-[20%] mb-20">
-        <Tableformate formdata={formdata} />
       </div>
 
     </section>
